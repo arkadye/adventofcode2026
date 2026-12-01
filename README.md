@@ -1,4 +1,4 @@
-# Advent of Code 2024
+# Advent of Code 2026
 
 My C++ [Advent of Code 2026](https://adventofcode.com/2026/) solutions.
 
