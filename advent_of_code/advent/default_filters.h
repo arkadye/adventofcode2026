@@ -7,6 +7,5 @@ namespace advent
 {
 	std::vector<std::string_view> default_test_filters
 	{
-		"ten"
 	};
 }

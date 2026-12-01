@@ -7,6 +7,8 @@
 
 static const verification_test tests[] =
 {
+	TESTCASE(testcase_one_a, 186276),
+	TESTCASE(testcase_one_b, 193050),
 	DAY(one,DAY_01_1_SOLUTION,DAY_01_2_SOLUTION),
 	DAY(two,DAY_02_1_SOLUTION,DAY_02_2_SOLUTION),
 	DAY(three,DAY_03_1_SOLUTION,DAY_03_2_SOLUTION),
