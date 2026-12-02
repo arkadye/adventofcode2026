@@ -106,6 +106,7 @@ set( UTILS_FILES
 	"utils/coords.h"
 	"utils/coords_iterators.h"
 	"utils/coords3d.h"
+	"utils/count_chars.h"
 	"utils/count_digits.h"
 	"utils/dynamic_bits.h"
 	"utils/enums.h"
