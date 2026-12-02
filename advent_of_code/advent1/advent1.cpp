@@ -1,5 +1,6 @@
 #include "advent1.h"
 #include "advent/advent_utils.h"
+#include "utils/count_chars.h"
 
 #include <algorithm>
 #include <numeric>
@@ -41,20 +42,14 @@ namespace
 
 	constexpr int NUM_IDS_TO_TAKE = 3;
 
-	IdToCountMap GetIdCount(std::istream& input)
+	IdToCountMap get_id_count(std::istream& input)
 	{
-		// Use the fact that operator[] on no element creates a zero-initialized one
-		IdToCountMap result;
-		for (ID id : std::ranges::istream_view<ID>{ input })
-		{
-			++result[id];
-		}
-		return result;
+		return utils::count_instances<ID, Count>(input);
 	}
 
 	int64_t solve_generic(std::istream& input, const auto& comparator)
 	{
-		const IdToCountMap id_counts = GetIdCount(input);
+		const IdToCountMap id_counts = get_id_count(input);
 		std::vector<IdToCount> count_list(begin(id_counts), end(id_counts));
 
 		AdventCheck(count_list.size() >= NUM_IDS_TO_TAKE);
