@@ -26,9 +26,9 @@
 namespace
 {
 #if DAY1DBG
-	std::ostream& log = std::cout;
+	[[maybe_unused]] std::ostream& log = std::cout;
 #else
-	struct {	template <typename T> auto& operator<<(const T&) const noexcept { return *this; } } log;
+	[[maybe_unused]] struct {	template <typename T> auto& operator<<(const T&) const noexcept { return *this; } } log;
 #endif
 }
 
@@ -55,11 +55,6 @@ namespace
 		AdventCheck(count_list.size() >= NUM_IDS_TO_TAKE);
 
 		auto mid_it = begin(count_list) + NUM_IDS_TO_TAKE;
-
-		auto SortByCount = [](const IdToCount& left, const IdToCount& right)
-		{
-			return left.second > right.second;
-		};
 
 		std::ranges::nth_element(count_list, mid_it, comparator, &IdToCount::second);
 		

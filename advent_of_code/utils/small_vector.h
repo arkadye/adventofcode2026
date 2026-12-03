@@ -463,7 +463,6 @@ namespace utils
 					T* to_loc = from_loc + gap_size;
 					const std::size_t target_idx = std::distance(data(), to_loc);
 					AdventCheck(target_idx < capacity());
-					const bool target_initialized = (target_idx >= size());
 					const InitialisedBuffer from_buf{ from_loc,from_loc + 1 };
 					if (target_idx < size())
 					{

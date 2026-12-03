@@ -248,7 +248,7 @@ bool verify_all(const std::vector<std::string_view>& filter)
 	std::ranges::transform(utils::testing::get_all_tests(), std::back_inserter(results), test_lambda);
 #endif
 
-	auto result_to_string = [&filter](const test_result& result)
+	auto result_to_string = [](const test_result& result)
 	{
 		std::ostringstream oss;
 		oss << result.name << ": " << result.result << " - ";

@@ -59,6 +59,8 @@ namespace utils::testing
 		bool operator==(const TestingType& other) const;
 	};
 
+	std::ostream& operator<<(std::ostream& os, const utils::testing::TestingType& tt);
+
 	std::string print_container(std::ranges::range auto&& container)
 	{
 		std::ostringstream oss;
@@ -80,8 +82,6 @@ namespace utils::testing
 		return oss.str();
 	}
 }
-
-std::ostream& operator<<(std::ostream& os, const utils::testing::TestingType& tt);
 
 #define DECLARE_UTILS_TEST(NAME, FUNC, RESULT) ResultType FUNC(); utils::testing::TestAdder FUNC ## _testcaseadder{NAME,FUNC,RESULT}
 

@@ -68,7 +68,7 @@ bool utils::testing::TestingType::operator==(const TestingType& other) const
 	return (operator<=>(other) == std::strong_ordering::equal);
 }
 
-std::ostream& operator<<(std::ostream& os, const utils::testing::TestingType& tt)
+std::ostream& utils::testing::operator<<(std::ostream& os, const utils::testing::TestingType& tt)
 {
 	os << tt.to_string();
 	return os;

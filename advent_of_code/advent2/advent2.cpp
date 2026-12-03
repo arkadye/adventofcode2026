@@ -27,9 +27,9 @@
 namespace
 {
 #if DAY2DBG
-	std::ostream& log = std::cout;
+	[[maybe_unused]] std::ostream& log = std::cout;
 #else
-	struct {	template <typename T> auto& operator<<(const T&) const noexcept { return *this; } } log;
+	[[maybe_unused]] struct {	template <typename T> auto& operator<<(const T&) const noexcept { return *this; } } log;
 #endif
 }
 
@@ -56,9 +56,6 @@ namespace
 		AdventCheck(from_idx < (to_idx + offset));
 		return to_idx + offset - from_idx;
 	}
-
-	using Memo = std::array<uint8_t, 0xFFFF>;
-	constexpr uint8_t INVALID_ENTRY = std::numeric_limits<uint8_t>::max();
 
 	int64_t get_path_length(char start, std::istream& input)
 	{
