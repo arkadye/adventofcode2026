@@ -54,6 +54,8 @@
 *.vcxproj.*
 .vs/*
 *.sln
+*.slnx
+
 
 # Files marked as backup
 *.bak
