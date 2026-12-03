@@ -695,7 +695,7 @@ inline utils::small_vector<utils::coords,1> utils::grid<NodeType>::get_path(cons
 	}
 	if constexpr (is_heuristic_fn)
 	{
-		auto cost_fn = utils::grid_helpers::DefaultCostFunctor<false>{};
+		auto cost_fn = utils::grid_helpers::DefaultCostFunctor<NodeType, false>{};
 		return get_path(start, is_end_fn, cost_fn, cost_or_heuristic_fn);
 	}
 	AdventUnreachable();
@@ -705,7 +705,7 @@ inline utils::small_vector<utils::coords,1> utils::grid<NodeType>::get_path(cons
 template<typename NodeType>
 inline utils::small_vector<utils::coords,1> utils::grid<NodeType>::get_path(const utils::coords& start, const auto& is_end_fn) const
 {
-	return get_path(start, is_end_fn, utils::grid_helpers::DefaultCostFunctor<false>{}, utils::grid_helpers::DefaultHeuristicFunctor<NodeType>{});
+	return get_path(start, is_end_fn, utils::grid_helpers::DefaultCostFunctor<NodeType, false>{}, utils::grid_helpers::DefaultHeuristicFunctor<NodeType>{});
 }
 
 template<typename NodeType>
@@ -731,7 +731,7 @@ inline utils::small_vector<utils::coords,1> utils::grid<NodeType>::get_path(cons
 	}
 	if constexpr (is_heuristic_fn)
 	{
-		auto cost_fn = utils::grid_helpers::DefaultCostFunctor<false>{};
+		auto cost_fn = utils::grid_helpers::DefaultCostFunctor<NodeType, false>{};
 		return get_path(start, end, cost_fn, cost_or_heuristic_fn);
 	}
 	AdventUnreachable();
@@ -741,7 +741,7 @@ inline utils::small_vector<utils::coords,1> utils::grid<NodeType>::get_path(cons
 template<typename NodeType>
 inline utils::small_vector<utils::coords,1> utils::grid<NodeType>::get_path(const utils::coords& start, const utils::coords& end) const
 {
-	return get_path(start, end, utils::grid_helpers::DefaultCostFunctor{}, utils::grid_helpers::DefaultHeuristicFunctor<NodeType>{ end });
+	return get_path(start, end, utils::grid_helpers::DefaultCostFunctor<NodeType, false>{}, utils::grid_helpers::DefaultHeuristicFunctor<NodeType>{ end });
 }
 
 template<typename NodeType>

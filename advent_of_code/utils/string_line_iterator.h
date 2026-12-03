@@ -121,23 +121,16 @@ namespace utils
 		std::string_view m_string;
 		std::string_view m_sentinental;
 		char m_sentinental_storage = '\0';
-		string_line_iterator::trim_behaviour m_trim_behaviour;
 	public:
-		string_line_range(std::string_view string_to_split, std::string_view sentinental, string_line_iterator::trim_behaviour behaviour) noexcept
-			: m_string{ string_to_split }, m_sentinental{ sentinental }, m_sentinental_storage{ '\0' }, m_trim_behaviour{ behaviour } {}
-		string_line_range(std::string_view string_to_split, char sentinental, string_line_iterator::trim_behaviour behaviour) noexcept
-			: string_line_range{ string_to_split, std::string_view{&m_sentinental_storage,1}, behaviour }
+		string_line_range(std::string_view string_to_split, std::string_view sentinental) noexcept
+			: m_string{ string_to_split }, m_sentinental{ sentinental }, m_sentinental_storage{ '\0' } {}
+		string_line_range(std::string_view string_to_split, char sentinental) noexcept
+			: string_line_range{ string_to_split, std::string_view{&m_sentinental_storage,1} }
 		{
 			m_sentinental_storage = sentinental;
 		}
-		string_line_range(std::string_view string_to_split, std::string_view sentinental) noexcept
-			: string_line_range{ string_to_split , sentinental , string_line_iterator::trim_behaviour::trim_before_incrementing } {}
-		string_line_range(std::string_view string_to_split, char sentinental) noexcept
-			: string_line_range{ string_to_split, sentinental , string_line_iterator::trim_behaviour::trim_before_incrementing } {}
-		string_line_range(std::string_view string_to_split, string_line_iterator::trim_behaviour behaviour) noexcept
-			: string_line_range{ string_to_split, '\n', behaviour } {}
 		explicit string_line_range(std::string_view string_to_split) noexcept
-			: string_line_range{ string_to_split, string_line_iterator::trim_behaviour::trim_before_incrementing } {}
+			: string_line_range{ string_to_split, '\n' } {}
 		string_line_range(const string_line_range& other) noexcept = default;
 		string_line_range() = delete;
 		string_line_iterator begin() const noexcept { return string_line_iterator{ m_string ,m_sentinental }; }

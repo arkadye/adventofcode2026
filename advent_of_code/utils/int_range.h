@@ -80,7 +80,7 @@ namespace utils
 	{
 		int_range<std::ptrdiff_t> range;
 		AdaptorFn adaptor_fn;
-		constexpr int_range_adaptor(AdaptorFn fn, int_range<std::ptrdiff_t> rng) noexcept : adaptor_fn{ std::move(fn) }, range{ rng } {}
+		constexpr int_range_adaptor(AdaptorFn fn, int_range<std::ptrdiff_t> rng) noexcept : range{ rng }, adaptor_fn{ std::move(fn) } {}
 	public:
 		// Typedefs
 		using reference_type = std::invoke_result_t<AdaptorFn, std::size_t>;
