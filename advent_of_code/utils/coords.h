@@ -127,6 +127,9 @@ namespace utils
 			}
 		}
 		auto manhatten_distance(const basic_coords& other) const noexcept;
+
+		basic_coords rotate(turn_dir dir) const noexcept;
+
 		constexpr basic_coords(T x_, T y_) noexcept : x{ x_ }, y{ y_ }{}
 		constexpr explicit basic_coords(T init) noexcept : basic_coords{ init,init } {}
 		constexpr basic_coords() noexcept : basic_coords{ 0 } {}
@@ -343,6 +346,26 @@ namespace utils
 		const T y_diff = (y < other.y ? other.y - y : y - other.y);
 		const basic_coords t{x_diff,y_diff};
 		return t.manhatten_distance();
+	}
+
+	template <typename T>
+	inline basic_coords<T> basic_coords<T>::rotate(turn_dir direction) const noexcept
+	{
+		switch (direction)
+		{
+		case turn_dir::clockwise:
+			return basic_coords<T>{ y, -x };
+		case turn_dir::anticlockwise:
+			return basic_coords<T>{ -y, x };
+		}
+		AdventUnreachable();
+		return basic_coords<T>{};
+	}
+
+	template <typename T>
+	inline basic_coords<T> rotate(const basic_coords<T>& coords, turn_dir dir) noexcept
+	{
+		return coords.rotate(dir);
 	}
 
 	template <typename T>
