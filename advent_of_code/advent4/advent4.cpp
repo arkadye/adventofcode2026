@@ -36,9 +36,6 @@ namespace
 
 namespace
 {
-	// Interpret a barcode into bytes with six of the bits being one colour and "any color" setting all bits.
-	// We can then check eight bytes for matches via a simply "&" instruction and checking the result == reference.
-
 	using Color = uint8_t;
 
 	constexpr Color get_color(char c)
